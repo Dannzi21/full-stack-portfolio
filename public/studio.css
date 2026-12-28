@@ -1,0 +1,71 @@
+/* The project switcher sits outside the scene being revealed. */
+
+body[data-key=bracket] {
+  --frameMuted:#dcd3ee;--trail:#8ffbff;--echo:#ff77dd;
+  background:radial-gradient(ellipse at 15% 42%,#582265,transparent 66%),
+    radial-gradient(ellipse at 90% 65%,#20276c,transparent 76%),#120e26 fixed;
+}
+body[data-key] {background-attachment:fixed}
+.portfolio .switcher,body[data-key=bracket] .switcher {
+  background:#090e195e;border:1px solid #ffffff26;box-shadow:0 4px 16px #0001,inset 0 1px #ffffff0a;
+}
+.portfolio .switcher a {font-weight:620;transition:background .22s,color .22s,transform .22s}
+.portfolio .switcher a:hover {background:#ffffff10}
+body[data-key=shift] .switcher a[aria-current] {background:#f6fbef;color:#1a2113}
+body[data-key=bracket] .switcher a[aria-current] {background:linear-gradient(120deg,#fff,#c5fcff);color:#291550;box-shadow:0 0 20px #97edff38}
+.portfolio .monogram,body[data-key=bracket] .monogram {border-radius:12px;background:linear-gradient(145deg,#fff,var(--trail));color:#172132;box-shadow:inset 0 0 0 1px #fff4}
+.portfolio .iconbtn {border-radius:50%;width:34px;height:34px}
+.portfolio .iconbtn:first-of-type {color:var(--trail);background:#ffffff10}
+.portfolio .mode .dot {background:var(--trail);box-shadow:0 0 10px var(--trail)}
+.portfolio .iconbtn:hover {background:#ffffff30}
+:focus-visible {outline-color:var(--trail)}
+#toast {z-index:15;box-shadow:0 10px 32px #05082740}
+.btn,.tabs button,.iconbtn,.sell,.fixture,.match,.producticon,.logomark,.crest,.record {
+  transition:transform .22s cubic-bezier(.22,.68,.25,1.35),background-color .18s,box-shadow .2s,color .2s,filter .2s;
+}
+@media(hover:hover) {
+ .btn:not(:disabled):hover,.sell:not(:disabled):hover,.fixture:hover,.match.ready:hover,.tabs button:hover,.portfolio .iconbtn:hover {transform:translateY(-2px);filter:brightness(1.07)}
+ .product:hover .producticon,.brand:hover .logomark,.fixture:hover .crest {transform:rotate(-8deg) scale(1.09)}
+ .shell button:not(:disabled):active {transform:scale(.958)}
+}
+.brand {letter-spacing:-1.2px}
+.field input:focus,.field select:focus,.field textarea:focus {outline:2px solid var(--trail);outline-offset:2px}
+dialog {box-shadow:0 24px 98px #06061b80,inset 0 1px 0 #ffffff20}
+dialog::backdrop {background:#05052080;backdrop-filter:blur(7px)}
+
+/* Transition layer. Its contents never become click targets or affect layout. */
+#trail {position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:10;contain:strict}
+.comet,.glint,.tabPop {position:absolute;opacity:0}
+.comet {left:50%;top:50%;width:0;height:0}
+.glider {position:absolute;left:-28px;top:-28px;width:56px;height:56px;filter:drop-shadow(0 0 7px var(--trail)) drop-shadow(0 0 19px var(--trail))}
+.glider:before,.glint {
+  clip-path:polygon(50% 0,61% 27%,70% 36%,100% 50%,73% 61%,62% 71%,50% 100%,39% 73%,28% 62%,0 50%,28% 38%,39% 27%);
+  background:linear-gradient(138deg,white 30%,#fff9d9 48%,var(--trail));
+}
+.glider:before {content:"";position:absolute;inset:0}
+.wink {position:absolute;left:25px;top:29px;width:7px;height:4px;border:2px solid #292440;border-top:0;border-radius:0 0 8px 8px}
+.wink:before,.wink:after {content:"";position:absolute;top:-5px;left:-7px;width:3px;height:6px;border-radius:2px;background:#292440}
+.wink:after {left:7px;top:-4px;width:5px;height:2.5px;transform:rotate(12deg)}
+.streak {
+  position:absolute;top:-7px;right:-3px;height:15px;width:min(48vw,575px);
+  background:linear-gradient(90deg,transparent,var(--echo) 54%,var(--trail) 81%,white 96%);
+  clip-path:polygon(0 50%,91% 30%,52% 0,100% 35%,100% 72%,31% 100%,76% 71%);
+}
+.comet:after,.comet:before {position:absolute;content:"";right:0;top:-1px;width:min(40vw,510px);height:2px;background:linear-gradient(90deg,transparent,var(--trail),white);box-shadow:0 0 15px var(--trail);transform-origin:right}
+.comet:after {transform:rotate(-3deg) scaleX(.8);height:1px;opacity:.75}
+.glint:nth-child(3n) {background:var(--trail)}
+.glint:nth-child(4n) {background:var(--echo)}
+.tabPop {width:0;height:0}
+.tabPop .glider {transform:scale(.57);filter:drop-shadow(0 0 3px var(--trail)) drop-shadow(0 2px 4px #1c193640)}
+.tabPop:after,.tabPop:before {content:"";position:absolute;width:8px;height:8px;left:13px;top:-10px;background:var(--trail);clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+.tabPop:before {left:-19px;top:4px;background:var(--echo)}
+@keyframes scan {to {transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference) {
+ body[data-motion=on] .radarSweep {animation:scan 11s linear infinite}
+}
+body[data-motion=off] *,body[data-motion=off] *:before,body[data-motion=off] *:after {animation:none!important;transition:none!important}
+body[data-motion=off] :is(.shell button,.product .producticon,.fixture .crest,.record,.brand .logomark):is(:hover,:active) {transform:none!important}
+
+@media(max-width:500px){.portfolio .mode {display:none}.portfolio .wrap {gap:10px}.portfolio .tools {gap:1px}}
+@media(max-width:375px){.portfolio .switcher a {gap:4px;padding-inline:2px;font-size:11.5px}.portfolio .switcher a svg {width:13px;height:13px}}
+@media(forced-colors:active){#trail {display:none}}

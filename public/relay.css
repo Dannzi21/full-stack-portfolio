@@ -1,0 +1,326 @@
+/* Relay: a dark navigation rail alongside a light ticket list and reading pane. */
+body[data-key=relay] {
+  --bg:#f6f7f9;--ink:#1a2232;--panel:#fff;--muted:#616c80;--border:#e3e6ed;
+  --accent:#3358ca;--contrast:white;--frame:var(--ink);--frameMuted:#515c74;
+  --trail:#4966ca;--echo:#94b9ef;--mono:"Cascadia Mono",Consolas,monospace;
+  --ui:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  font-family:var(--ui);color-scheme:light;background:#edf0f5;
+}
+body[data-key=relay] .wrap {width:min(1390px,96%)}
+body[data-key=relay] .portfolio .switcher {border:1px solid #d4d9e4;box-shadow:none;background:#ffffff9c;border-radius:9px}
+body[data-key=relay] .switcher a {border-radius:6px}
+body[data-key=relay] .switcher a[aria-current] {background:#e1e8ff;color:#274cb5;box-shadow:none}
+body[data-key=relay] .portfolio .monogram {background:#1d273e;color:#fff;border-radius:9px}
+body[data-key=relay] .portfolio .mode .dot {box-shadow:none}
+body[data-key=relay] main {padding-bottom:22px}
+body[data-key=relay] dialog {border-radius:13px;box-shadow:0 24px 75px #0f1c3a30}
+body[data-key=relay] dialog::backdrop {background:#121a363f;backdrop-filter:blur(2px)}
+body[data-key=relay] .field :is(select,input,textarea) {background:white;border-color:#ccd2df;border-radius:6px}
+body[data-key=relay] #toast {background:#1e2940;color:white;border-radius:8px;box-shadow:0 5px 16px #16264817;font-size:13px}
+body[data-key=relay] #toast[data-effect=resolved] {background:#185e4b}
+body[data-key=relay] #toast[data-effect=resolved]:before {content:'✓';margin-right:9px;font-weight:700}
+.relayDesk {
+  display:grid;grid-template-columns:clamp(191px,15.6vw,220px) clamp(297px,26vw,355px) minmax(0,1fr);
+  border:1px solid #d5dae6;border-radius:14px;overflow:hidden;isolation:isolate;
+  height:clamp(655px,calc(100dvh - 108px),1040px);background:white;box-shadow:0 4px 18px #182a4909;
+  font-size:14px;line-height:1.43;
+}
+.relayDesk * {scrollbar-width:thin;scrollbar-color:#bcc4d5 transparent}
+.relayDesk button {font-family:inherit;transition:background .16s,color .16s,border-color .16s}
+.relayDesk button:not(:disabled):hover {filter:none}
+.relayDesk :focus-visible {outline:2px solid #819cf9;outline-offset:-2px}
+.relayDesk :is(h3,p) {margin:0}
+.relayDesk select {color-scheme:light;cursor:pointer}
+.relayDesk select option {background:white;color:#1b2338}
+.rSpread,.rAddress,.rActions,.rHeading,.rBrand,.rAgent,.rNav button,.rMeta,.rModes,.rTabs,.rStatus,.rMini,.rChip,.rSearch,.rHint,.rTimer,.rOrder,.rPriority,.rCompactPriority {display:flex;align-items:center;gap:9px}
+.rSpread {justify-content:space-between;min-width:0}
+.rNav,.rInbox,.rPane {display:flex;flex-direction:column;min-height:0;min-width:0}
+.rInbox {border-right:1px solid var(--border);background:#fafbfc}
+.rNav {padding:23px 15px 16px;background:#1a2235;color:#f7faff;overflow-y:auto;scrollbar-color:#536182 transparent}
+.rBrand {font-size:24px;letter-spacing:-1px;font-weight:700;padding-left:6px;line-height:36px}
+.rMark {transform:skew(-11deg);width:30px}
+.rNew,.rSend {font-size:13px;letter-spacing:-.12px;min-height:39px;line-height:1.3;font-weight:620;border-radius:7px}
+.rNew {width:100%;flex-shrink:0;margin:24px 0 25px;background:#f2f5ff;color:#172038}
+.rNew:hover {background:#dbe4ff}
+.rNav h3,.rResponse small,.rActivity h3 {
+  font-size:11px;letter-spacing:1px;font-weight:620;text-transform:uppercase;color:var(--muted);
+}
+.rNav h3 {color:#9aa9c7;margin:0 0 9px 11px}
+.rFolders,.rLevels {display:flex;flex-direction:column;gap:3px}
+.rLevels {margin:23px 0 15px}
+.rFolders button,.rLevels button {
+  min-height:37px;gap:11px;justify-content:flex-start;padding:7px 11px;color:#ced6e5;
+  text-align:left;font-weight:500;font-size:13px;border-radius:6px;
+}
+.rFolders button:hover,.rLevels button:hover {color:white;background:#252f47}
+.rNav button[aria-pressed=true] {background:#33415f;color:#fff}
+.rCount {margin-left:auto;color:#b9c4db;font:12px var(--mono)}
+.rNav button[aria-pressed=true] .rCount {color:#f3f5ff}
+.rStrength {display:inline-flex;align-items:end;gap:2px;flex:none;justify-content:center;width:16px;height:13px;padding-bottom:1px;color:#7889b5}
+.rStrength.High {color:#c68625}
+.rStrength.Urgent {color:#d94850}
+.rNav .rStrength {color:#aab8dc}
+.rNav .rStrength.High {color:#e6b764}
+.rNav .rStrength.Urgent {color:#ff8184}
+.rStrength i {width:3px;height:5px;border-radius:1px;background:currentColor}
+.rStrength i:nth-child(2) {height:8px}
+.rStrength i:nth-child(3) {height:11px}
+.rStrength.Normal i:not(:first-child),.rStrength.High i:last-child {opacity:.23}
+.rCompactPriority {display:none}
+.rVolume {margin-top:auto;padding:14px 10px 11px;color:#b5c3df;font-size:11px}
+.rVolume b {color:#e6ebff;font-weight:570}
+.rVolume svg {display:block;width:100%;margin-top:6px}
+.rAgent {border-top:1px solid #35435a;padding:17px 4px 0;gap:10px}
+.rAgent b {font-size:13px}
+.rAgent div span {display:block;color:#b2bdd6;font-size:11px}
+.rAvatar {
+  display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;
+  font:650 12px var(--ui);letter-spacing:.1px;
+}
+.rAvatar.tone0 {background:#dcf1e2;color:#245843}
+.rAvatar.tone1 {background:#f4e3cd;color:#774326}
+.rAvatar.tone2 {background:#eae2f9;color:#63448c}
+.rAvatar.tone3 {background:#f8dfe5;color:#8d4151}
+.rAvatar.tone4 {background:#d4eeef;color:#245565}
+.rAvatar.tone5 {background:#e4e8ee;color:#485779}
+.rAvatar.agent {background:#dbe5ff;color:#294698}
+/* Queue */
+.rInboxHead {padding:22px 18px 15px;border-bottom:1px solid var(--border)}
+.relayDesk .rInbox h1 {display:flex;align-items:center;gap:8px;font-size:21px;letter-spacing:-.72px;line-height:30px}
+.rInbox h1 span {font-size:12px;letter-spacing:0;color:#596781;background:#e8ecf3;border-radius:5px;padding:3px 7px}
+.rOrder,.rPriority,.rCompactPriority {position:relative;color:#515f77;font-size:12px;gap:6px;min-height:28px;border-radius:6px}
+.rNav .rCompactPriority {color:#edf0f9}
+.rOrder select,.rPriority select,.rCompactPriority select {position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.rOrder:hover,.rPriority:hover {color:var(--accent)}
+.rOrder:focus-within,.rPriority:focus-within,.rCompactPriority:focus-within {outline:2px solid #7890ef;outline-offset:2px}
+.rSearch {color:#758193;background:white;min-height:37px;padding:0 12px;border:1px solid #d8dfeb;border-radius:7px;margin-top:15px}
+.rSearch:focus-within {border-color:#6f88db;box-shadow:0 0 0 2px #4266ea12}
+.rSearch input {color:var(--ink);width:100%;font-size:13px;border:none;background:none;min-width:0}
+.rSearch input:focus-visible,.rCompose textarea:focus-visible {outline:none}
+.rSearch input::placeholder,.rCompose textarea::placeholder {color:#717c92;opacity:1}
+.rChip {color:#3456ad;font-size:12px;padding:4px 8px;border-radius:6px;background:#e6ebfd;margin-top:9px}
+.rList {flex:1;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.rCase {
+  display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:12px;
+  padding:18px 16px;width:100%;text-align:left;position:relative;border-left:3px solid transparent;
+  border-bottom:1px solid #e7eaf0;
+}
+.rCase:hover {background:#f1f4f8}
+.rCase.selected {background:#eaf0ff;border-left-color:#4265cf}
+.rSummary,.rSummary b,.rCase .rSubject {display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rSummary b {font-weight:640;letter-spacing:-.14px;font-size:14px}
+.rCase time,.rMeta time,.rEvent time {font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rCase.selected time {color:#3359ba}
+.rSubject {font-size:13px;color:#465167;margin:4px 0 8px}
+.rCase.selected .rSubject {color:#1c3059}
+.rMini {font-size:11px;color:#55627b;gap:6px;line-height:14px}
+.rMini .rStrength {transform:scale(.83);transform-origin:0 50%;margin-right:-3px}
+.rPin {display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.rPin.Open {color:#4671d8}.rPin.Waiting {color:#d49b35}.rPin.Resolved {color:#378161}
+.rMini .rPin {margin-left:7px}
+.rEmpty,.rNone {display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:36px 12px;color:var(--muted);text-align:center}
+.rLink {padding:7px 12px;border-radius:7px;color:var(--accent);font-weight:600}
+.rLink:hover {background:#e4eafb}
+/* Reading pane */
+.rThreadHeader {padding:20px 27px 0;border-bottom:1px solid var(--border);flex:none}
+.rHeading {justify-content:space-between}
+.rAddress .rBack {display:none;color:var(--accent)}
+.rId {font:500 13px var(--mono);color:var(--muted)}
+.rStatus {font-size:12px;font-weight:550;gap:7px;color:#41516a}
+.rPriority,.rResolve {min-height:33px;border-radius:6px;font-size:12px;padding:5px 10px;border:1px solid #d5dce7}
+.rPriority .rStrength {transform:scale(.85)}
+.rResolve {font-weight:620;background:#f1f8f5;color:#215c42;border-color:#c7e3d5}
+.rResolve:hover {background:#e1f2e9}
+.relayDesk .rThreadHeader h2 {font-size:clamp(21px,1.82vw,27px);line-height:1.25;font-weight:660;letter-spacing:-.76px;overflow-wrap:anywhere;margin:19px 0 9px}
+.rTabs {gap:23px;min-height:46px}
+.rTabs button {position:relative;align-self:stretch;font-size:13px;color:var(--muted);font-weight:570}
+.rTabs button:hover {color:var(--ink)}
+.rTabs .active {color:var(--accent)}
+.rTabs .active:after {content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent)}
+.rTimer {margin-left:auto;font-size:12px;gap:6px;text-align:right;font-weight:560}
+.relayDesk .good {color:#19724f}.relayDesk .late {color:#b22f3a}
+.relayDesk .soon {color:#9d5b10}.relayDesk .quiet {color:var(--muted)}
+.rTranscript,.rActivity {overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:19px 27px}
+.rDate {display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:11px;color:#67728a}
+.rDate:before,.rDate:after {content:'';height:1px;background:#e5e8ee;flex:1}
+.rEntry {display:flex;align-items:flex-start;gap:13px;margin:0 0 23px}
+.rEntry:last-child {margin-bottom:2px}
+.rBubble {min-width:0;flex:1}
+.rMeta {flex-wrap:wrap;margin-bottom:5px;font-size:14px}
+.rMeta b {overflow-wrap:anywhere}
+.rMeta time {margin-left:auto}
+.rBubble p {color:#333f53;line-height:1.65;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rEntry.reply .rMeta b {color:#345cbd}
+.rEntry.reply {border-top:1px solid #edf0f5;padding-top:19px}
+.rEntry.note {margin-inline:49px 0}
+.rEntry.note .rBubble {padding:12px 15px;border-radius:4px;border-left:3px solid #e4b452;background:#fff7df}
+.rEntry.note .rMeta {font-size:13px;color:#735117}
+.rEntry.note p {font-size:13px;color:#5b482a}
+.rUpdate,.rClosed {display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:16px 0}
+.rClosed {color:#226145;min-height:55px;border-top:1px solid var(--border);margin:0;padding:10px 12px;background:#f5faf7}
+.rCompose {margin:0 24px 23px;padding:10px 12px 12px;flex:none;border:1px solid #ccd3e0;border-radius:10px;background:white;box-shadow:0 2px 5px #16284e08}
+.rCompose:focus-within {border-color:#7391df;box-shadow:0 0 0 2px #4167dc10}
+.rModes {gap:5px}
+.rModes button {color:var(--muted);font-size:12px;font-weight:590;border-radius:5px;padding:7px 10px}
+.rModes button:hover {background:#f2f4f7}
+.rModes .active {color:#294fae;background:#eaf0ff}
+.rCompose textarea {display:block;border:0;background:none;resize:vertical;width:100%;min-height:69px;max-height:min(160px,18vh);padding:13px 7px;color:#222b3a;line-height:1.55;font-size:14px}
+.rHint {gap:6px;font-size:11px;color:var(--muted);margin-left:6px}
+.rSend {min-height:35px;padding:7px 14px;gap:9px;font-size:13px;color:white;background:var(--accent)}
+.rSend:hover {background:#2a4bb5}
+.rCompose.note {background:#fffbef;border-color:#dbbe82}
+.rCompose.note .active {background:#faebc1;color:#745410}
+.rCompose.note .rSend {background:#64491d;color:white}
+.rCompose.note .rHint {color:#795a1c}
+.rSuccess {padding:24px}
+.rCheck {display:inline-grid;vertical-align:middle;place-items:center;width:30px;height:30px;border-radius:50%;color:#175f46;background:#e3f6ed;margin-right:9px}
+.rDetailId {font:13px var(--mono);color:var(--muted)}
+.rSuccess h2 {font-size:24px;margin:14px 0 7px}
+.rSuccess p {color:#46526a;overflow-wrap:anywhere}
+.rReport {margin:18px 0}
+.rReport div {display:flex;justify-content:space-between;padding:12px 0;font-size:14px;border-top:1px solid var(--border)}
+.rSuccess .rSend {width:100%}
+/* Ticket activity */
+.rResponse {
+  display:flex;align-items:center;gap:20px;margin-top:2px;padding:14px 22px;
+  background:#f7f9fc;border:1px solid #dfe4ed;border-radius:13px;
+}
+.rResponse svg {width:92px;height:92px}
+.rResponse b {display:block;margin:3px 0 5px;line-height:1.2;font-size:22px;letter-spacing:-.5px}
+.rResponse span {color:#616d80;font-size:13px}
+.relayDesk .sideCounts {display:flex;gap:23px;padding:18px 2px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.relayDesk .sideCounts span {display:inline-flex;gap:6px;align-items:center;color:#59677d;font-size:13px}
+.relayDesk .sideCounts b {color:var(--ink)}
+.rActivity h3 {margin-bottom:13px}
+.rEvent {position:relative;display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;padding:13px 0;font-size:13px}
+.rEvent b {font-weight:550}
+.rEvent:not(:last-child):after {position:absolute;content:'';left:6px;width:1px;top:calc(50% + 8px);height:calc(100% - 16px);background:#d6deeb}
+.rNode {width:9px;height:9px;border-radius:50%;background:#6994be;margin-left:2px}
+.rActivity h3+.rEvent .rNode {background:var(--accent);box-shadow:0 0 0 4px #e4ebff}
+@media(max-height:800px) and (min-width:1041px){
+ .rNav {padding-top:16px;padding-bottom:12px}
+ .rNew {margin:17px 0 18px}
+ .rLevels {margin:16px 0 8px}
+ .rNav :is(.rFolders,.rLevels) button {min-height:34px}
+ .rAgent {padding-top:12px}
+ .rVolume {padding-top:5px}
+}
+@media(max-width:1140px){
+ .rThreadHeader {padding:16px 19px 0}
+ .rTranscript,.rActivity {padding:17px 19px}
+ .rCompose {margin:0 16px 16px}
+ .rCase {padding-inline:14px}
+ .rActions {gap:9px}
+ .rTabs {gap:15px}
+}
+/* At tablet widths the rail becomes a toolbar, leaving two reading panes. */
+@media(max-width:1040px){
+ .relayDesk {grid-template-columns:clamp(250px,31vw,300px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:clamp(670px,calc(100dvh - 106px),940px)}
+ .rNav {
+   grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;overflow:visible;
+   padding:13px 16px;background:#1a2235;border:0;border-bottom:1px solid var(--border);
+ }
+ .rNav h3,.rVolume,.rLevels,.rAgent {display:none}
+ .rBrand {font-size:22px;gap:6px;padding-left:0}
+ .rBrand svg {width:28px}
+ .rNew {order:4;margin:0 0 0 auto;width:auto;padding:6px 11px;min-height:35px}
+ .rFolders {flex-direction:row;gap:2px}
+ .rFolders button {min-height:35px;font-size:12px;gap:7px;padding:7px 9px}
+ .rFolders svg {display:none}
+ .rCount {font-size:11px}
+ .rCompactPriority {display:flex;border:1px solid #4b5875;min-height:33px;padding:0 9px}
+ .rCompactPriority:after {content:'Priority';font-size:12px}
+ .rInboxHead {padding:16px 14px}
+ .rSearch {padding:0 9px;gap:7px;margin-top:12px}
+ .rCase {gap:9px}
+ .rTimer {font-size:11px}
+ .rTabs {gap:13px}
+ .rEntry.note {margin-left:32px}
+}
+@media(min-width:721px) and (max-width:830px){
+ .rNav {gap:10px;padding-inline:11px}
+ .rCompactPriority:after {display:none}
+ .rFolders button {padding-inline:7px}
+ .rTabs button svg {display:none}
+ .rActions {gap:7px}
+ .rOrder {font-size:11px}
+ .rInboxHead h1 {font-size:18px}
+}
+/* Phones open one pane at a time, retaining the same ticket selection. */
+@media(max-width:720px){
+ body[data-key=relay] main.wrap {padding-bottom:12px}
+ .relayDesk {display:flex;flex-direction:column;height:max(530px,calc(100dvh - 121px));border-radius:14px}
+ .relayDesk:not(.reading) .rPane,.relayDesk.reading :is(.rNav,.rInbox),.rNone {display:none}
+ .rInbox,.rPane {flex:1;border:0}
+ .rNav {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:11px 14px}
+ .rBrand {font-size:21px}
+ .rMark {width:26px;height:26px}
+ .rNew {order:initial;grid-column:3;grid-row:1}
+ .rFolders {grid-column:1/-1;grid-row:2;justify-content:space-between}
+ .rFolders button {flex:auto;justify-content:center;padding:6px 7px;gap:5px;min-height:36px}
+ .rCount {margin-left:0}
+ .rCompactPriority {grid-column:2;grid-row:1}
+ .rInboxHead {padding:13px 16px}
+ .rSearch {margin-top:9px;min-height:41px}
+ .rList {padding-top:0}
+ .rCase {padding:15px;gap:13px}
+ .rAddress .rBack {display:inline-flex;min-width:32px;height:34px;margin-left:-5px}
+ .rThreadHeader {padding:13px 14px 0}
+ .relayDesk .rThreadHeader h2 {font-size:20px;max-height:76px;overflow-y:auto}
+ .rActions {gap:8px}
+ .rResolve {padding-inline:9px}
+ .rTabs {gap:15px;min-height:46px}
+ .rTabs button {font-size:12px}
+ .rTimer {line-height:1.2;gap:4px;font-size:11px}
+ .rTranscript,.rActivity {padding:15px 14px}
+ .rEntry {gap:9px;margin-bottom:18px}
+ .rEntry.note {margin-left:0}
+ .rEntry .rAvatar {width:30px;height:30px;font-size:11px}
+ .rBubble {max-width:90%}
+ .rEntry.note .rBubble {padding:10px 12px}
+ .rBubble p {line-height:1.48}
+ .rCompose {margin:0 10px 11px;padding:8px}
+ .rCompose textarea,.rSearch input {font-size:16px}
+ .rCompose textarea {padding:10px 5px}
+ .rSend {min-height:37px}
+ .rResponse {gap:11px;padding:12px}
+ .rResponse svg {width:74px;height:74px}
+ .rResponse b {font-size:18px}
+ .rResponse span {font-size:12px}
+ .rEvent {gap:6px}
+}
+@media(max-width:475px){
+ .rTabs button svg,.rResolve svg,.rActions .rPriority .rStrength {display:none}
+ .rActions {gap:6px;font-size:12px}
+ .rPriority,.rResolve {font-size:11px;gap:4px;padding:6px 7px}
+ .rId {font-size:11px}
+ .rStatus {font-size:11px;gap:4px}
+ .rNav {gap:8px;padding-inline:10px}
+ .rTabs {gap:11px}
+ .rTimer {max-width:112px}
+}
+@media(max-width:385px){
+ .rFolders button {font-size:11px;padding-inline:5px}
+ .rCompactPriority:after,.rCount,.rId,.rSend svg,.rHint svg {display:none}
+ .rActions {gap:8px}
+ .rSend {font-size:11px;padding-inline:10px}
+ .rHint {font-size:10px}
+ .rTimer svg {display:none}
+ .rResponse {padding:9px}
+ .rEntry .rAvatar {display:none}
+ .rEvent {font-size:12px}
+ .rModes button {padding-inline:8px}
+}
+@media(max-width:475px){
+ .rAddress,.rHeading {gap:7px}
+ .rAddress .rId {font-size:11px}
+ .rPriority,.rResolve {padding:5px 8px}
+ .rThreadHeader h2 {margin-top:12px}
+ .rMini {font-size:11px}
+}
+@media(max-width:350px){
+ .rTabs .rTimer {max-width:78px}
+ .rCompose .rHint {font-size:10px}
+ .rActions {gap:5px}
+ .rResolve,.rPriority {padding-inline:6px}
+}

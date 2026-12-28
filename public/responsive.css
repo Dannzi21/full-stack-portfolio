@@ -1,0 +1,30 @@
+@media(max-width:1110px){
+ .portfolio .switcher a{padding:9px 15px}
+}
+@media(max-width:900px) {
+ .signatureText,.mode{display:none}
+ .portfolio .wrap{min-height:68px}
+ .wrap{width:95%}
+}
+@media(max-width:735px){
+ .wrap{width:94%}
+ .portfolio .wrap{grid-template-columns:1fr auto;padding:10px 1px 14px;gap:8px}
+ .switcher{grid-row:2;grid-column:1/-1}
+ .portfolio .switcher a{flex:1;justify-content:center;padding:9px 3px;gap:4px;font-size:13px}
+ .mode,.signatureText{display:block}.mode .dot{margin-right:5px}
+ .monogram,.logomark,.avatar{width:32px;height:32px}
+ .signature {font-size:13px;gap:7px}
+ .signature .sub {font-size:11px}
+ .tree{grid-template-columns:218px 218px 218px 150px;scroll-snap-type:x proximity}
+ .round {scroll-snap-align:start}
+ .teamGrid{grid-template-columns:1fr}
+ .teamGrid .seed {padding:8px 12px}
+ .register h2 {font-size:15px}
+ .register .btn {padding:10px 11px;font-size:13px}
+ .modalBody{padding:18px}.modalBody .btn{white-space:normal}
+}
+@media(max-width:375px){
+ .signature .signatureText{display:none}
+ .portfolio .switcher .number {display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

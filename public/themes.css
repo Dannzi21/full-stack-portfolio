@@ -1,0 +1,30 @@
+/* Portfolio frame */
+:root { font-family:"Segoe UI Variable Display","Segoe UI",Arial,sans-serif }
+body { min-height:100dvh; background-attachment:fixed }
+
+body[data-key=bracket] {
+  --bg:#2a2251; --panel:#332860; --ink:#fff; --border:#ffffff33; --muted:#e1daf8;
+  --accent:#fff; --contrast:#452d82; --soft:#6753aa; --frame:#fff; --frameMuted:#dbd3ec;
+  background:radial-gradient(ellipse at 50% 90%,#564080,transparent 75%),#3a3059;
+  background-attachment:fixed
+}
+.wrap {width:min(1210px,94%)}
+.portfolio {background:transparent;border:0;color:var(--frame)}
+.portfolio .wrap {min-height:84px}
+.portfolio .monogram {background:var(--frame);color:white;border-radius:50%;width:35px;height:35px}
+body[data-key=bracket] .monogram {color:#352754}
+.portfolio .mode,.portfolio .sub,.portfolio .iconbtn,.portfolio .switcher a {color:var(--frameMuted)}
+.portfolio .mode .dot {color:inherit}
+.portfolio .iconbtn:hover {background:#ffffff3d;color:var(--frame)}
+.portfolio .switcher {border:none;border-radius:30px;padding:4px;background:#11121d14}
+.portfolio .switcher a {padding:9px 19px;border-radius:25px;font-size:13px;transition:.16s}
+.portfolio .switcher a:hover {color:var(--frame)}
+.portfolio .switcher a[aria-current] {background:var(--frame);color:#fff}
+.portfolio .switcher a[aria-current] .number {color:inherit;opacity:.75}
+body[data-key=bracket] .switcher {background:#ffffff13}
+body[data-key=bracket] .switcher a[aria-current] {color:#452c7e}
+
+body[data-key] {font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+.srOnly {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+#toast {width:max-content;max-width:94%;line-height:1.45}
+body[data-key=bracket] .portfolio .switcher a {font-weight:750}

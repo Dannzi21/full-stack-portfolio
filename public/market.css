@@ -1,0 +1,277 @@
+/* Shiftboard • night counter */
+body[data-key=shift] {
+  --lime:#baff63;--orange:#ffa332;--ink:#fafafa;--accent:var(--lime);--contrast:#10120a;
+  --muted:#b8b8b8;--border:#3c3c3c;--soft:#303030;--panel:#202020;--bg:#101010;
+  --frame:#12180e;--frameMuted:#394d2b;--trail:#355b13;--echo:var(--orange);
+  --mono:"Cascadia Mono",Consolas,monospace;
+  --display:"Bahnschrift Condensed","Arial Narrow",Impact,"Helvetica Neue Condensed",system-ui,sans-serif;
+  background:#c7e2a5;color-scheme:dark;
+}
+body[data-key=shift] .wrap {width:min(1256px,94%)}
+body[data-key=shift] .portfolio .monogram {background:#090b07;color:white;border-radius:50%;box-shadow:none}
+body[data-key=shift] .portfolio .switcher {background:#0001;border:0;box-shadow:none}
+body[data-key=shift] .switcher a[aria-current] {color:white;background:#080908;box-shadow:none}
+body[data-key=shift] .portfolio .mode .dot {box-shadow:none}
+.retail {
+  --gutter:clamp(20px,2.5vw,36px);--gap:clamp(14px,1.4vw,21px);--pad:clamp(18px,1.8vw,26px);
+  padding:0 var(--gutter) var(--gutter);background:#030303;
+  border-radius:32px;box-shadow:0 36px 39px -28px #24351cb8;
+}
+.retail .navbar {gap:clamp(26px,4vw,62px);min-height:88px;border:none}
+.retail .brand {font-size:23px;font-weight:760;letter-spacing:-1.1px;gap:11px}
+.retail .brand svg {color:#080808;background:#fff;border-radius:50%;padding:9px;width:41px;height:41px}
+.retail .tabs {align-items:center;gap:9px}
+.retail .tabs button {background:var(--panel);color:#efefef;min-height:40px;border-radius:30px;font-size:13px;font-weight:600;padding:0 19px;gap:8px}
+.retail .tabs button.active {color:var(--lime);background:#282828}
+.retail .tabs button.active:after {content:none}
+.retail .tabs button:hover {background:#353535}
+.retail .rightside {flex-direction:row-reverse;gap:11px}
+.operator {display:grid;text-align:right;gap:2px;font-size:13px}
+.operator b {max-width:155px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.operator span {font-size:12px;color:var(--muted)}
+.retail .avatar {background:var(--orange);color:#13100c;border-radius:50%;width:37px;height:37px;font:700 14px var(--mono)}
+.sHeader,.sShift {display:flex;align-items:center;gap:14px}
+.sHeader {justify-content:space-between;padding:12px 0 22px}
+.sShift b,.retail :is(h1,h2),body[data-key=shift] dialog h2 {
+  font:700 19px/1.15 var(--display);font-stretch:condensed;text-transform:uppercase;letter-spacing:-.35px;
+}
+.sShift b {font-size:34px;letter-spacing:-1px;order:-1}
+.sSince {font-size:13px;color:var(--muted);border-left:1px solid #494949;padding-left:14px}
+.sStatus {display:inline-flex;align-items:center;gap:7px;color:var(--lime);font-size:13px;font-weight:600}
+.sStatus.closed {color:var(--orange)}
+.sActions {gap:9px}
+body[data-key=shift] .btn {border-radius:30px;min-height:40px;font-size:13px;font-weight:620;padding:9px 19px}
+body[data-key=shift] .ghost {border-color:transparent;background:#272727}
+body[data-key=shift] :is(dialog,.product) .ghost {background:#363636}
+body[data-key=shift] .ghost:hover {background:#414141}
+body[data-key=shift] :is(.retail,dialog) :focus-visible {outline-color:var(--lime)}
+
+/* A shared cash/card key ties all three visualizations to the receipts. */
+.retail .analytics {display:grid;grid-template-columns:1.04fr 1.36fr .9fr;gap:var(--gap)}
+.retail .panel,.analytics>div,.sTape>div {
+  min-width:0;padding:var(--pad);border:0;border-radius:22px;background:var(--panel);box-shadow:none;
+}
+.analytics .sSales {position:relative;overflow:hidden;padding-bottom:58px}
+.revenue {font:700 clamp(39px,3.9vw,56px)/1.05 var(--display);font-stretch:condensed;letter-spacing:-.04em;margin:9px 0 15px;overflow-wrap:anywhere}
+.sNumbers {display:flex;justify-content:space-between;gap:10px}
+.sFact span,.sTime {display:block;font-size:12px;color:var(--muted)}
+.sFact b {display:block;font-size:17px;margin-top:3px}
+.salesTrend {position:absolute;left:0;bottom:7px;width:100%;height:44px;pointer-events:none}
+.cashLine {color:var(--lime)}
+.cardLine {color:var(--orange)}
+.sTime {font:12px var(--mono)}
+.sPlot {display:flex;flex-direction:column}
+.bars {flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:20px}
+.interval {flex-direction:column;padding:0;gap:10px;position:relative;color:#d0d0d0;min-width:0}
+.retail .interval:hover {filter:none}
+.interval:is(:hover,:focus-visible) .pipe {filter:brightness(1.12)}
+.pipe {
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:min(64%,30px);
+  height:116px;flex:1 0 auto;transform-origin:bottom;background:linear-gradient(#484848,#484848) center/1px 100% no-repeat;
+}
+.analytics .cash,.tender.cash {background:var(--lime)}
+.analytics .card,.tender.card {background:var(--orange)}
+.pipe .capsule {display:block;position:relative;width:100%;border-radius:20px;box-shadow:0 0 0 2px var(--panel)}
+.joint {position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:white;box-shadow:0 0 0 2px var(--panel)}
+.barClock {font:11px/15px var(--mono);letter-spacing:-.5px}
+.sTip {position:absolute;top:-14px;z-index:2;padding:4px 7px;opacity:0;color:#101010;background:#fff;border-radius:20px;font:12px var(--mono);pointer-events:none;transition:opacity .16s}
+.interval:is(:hover,:focus-visible) .sTip {opacity:1}
+.sPayments {display:flex;flex-direction:column;gap:14px}
+.sPayments h2 {margin-bottom:5px}
+.sTrack {
+  order:3;display:flex;height:52px;margin-top:auto;background:#444;
+  -webkit-mask:radial-gradient(circle,#000 3.1px,transparent 3.7px) 0 0 / 5% 25%;
+  mask:radial-gradient(circle,#000 3.1px,transparent 3.7px) 0 0 / 5% 25%;
+}
+.sSplit {display:flex;align-items:center;gap:8px;font-size:14px}
+.sSplit .dot {width:10px;height:10px;border-radius:50%}
+.mixShare {font-size:12px;color:var(--muted)}
+.sSplit b {margin-left:auto;font-size:17px;letter-spacing:-.35px}
+
+/* Product keys retain their original artwork and outline colors. */
+.sCounter {display:grid;grid-template-columns:minmax(0,1.74fr) minmax(362px,1fr);gap:var(--gap);margin-top:var(--gap)}
+.retail .paneltitle {margin-bottom:16px}
+.retail .textlink,.hReplay {font-size:13px;color:var(--lime);font-weight:600;gap:6px}
+.retail .textlink:hover,.hReplay:hover {text-decoration:underline;text-underline-offset:3px}
+.shelf {flex:1;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}
+.quickPick {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;width:100%;padding:13px 15px 15px;
+  min-width:0;min-height:155px;gap:2px;align-items:center;text-align:left;
+  background:#2d2d2d;border-radius:16px;color:var(--ink);
+  transition:background-color .18s,box-shadow .18s,transform .2s;
+}
+.quickPick:disabled {opacity:.55}
+.retail .quickPick:not(:disabled):hover,.quickPick:focus-visible {box-shadow:inset 0 0 0 1px var(--lime);background:#353535;filter:none}
+.stockLabel {grid-area:1/1;font-size:12px;color:#c1c1c1}
+.pickAction {grid-area:1/2;justify-self:end;color:#fff;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#444;transition:color .17s,background-color .17s}
+.quickPick:not(:disabled):is(:hover,:focus-visible) .pickAction {color:#080808;background:var(--lime)}
+.shelfArt {grid-area:2/1/3/3;display:grid;place-items:center}
+.sticker {display:inline-grid;place-items:center;vertical-align:middle;flex:none;height:var(--size,52px);width:var(--size,52px);color:#21352f}
+.sticker svg {width:100%;height:100%;display:none;filter:drop-shadow(1px 0 #fffbe6) drop-shadow(-1px 0 #fffbe6) drop-shadow(0 1px #fffbe6) drop-shadow(0 -1px #fffbe6)}
+.art-coffee .ink-coffee,.art-drop .ink-drop,.art-bread .ink-bread,.art-bar .ink-bar,.art-sandwich .ink-sandwich,.art-orange .ink-orange {display:block}
+.shelfArt .sticker {--size:clamp(78px,7vw,95px);transition:transform .23s cubic-bezier(.24,.78,.3,1)}
+body[data-motion=on] .quickPick:not(:disabled):hover .sticker {transform:translateY(-3px) rotate(-5deg)}
+.tileCopy {grid-area:3/1/4/3;display:flex;justify-content:space-between;align-items:baseline;gap:5px;flex-wrap:wrap}
+.tileCopy strong {font-size:15px;letter-spacing:-.3px}
+.tileCopy b {font:14px var(--mono);letter-spacing:-.5px;color:#dedede}
+.sTape {min-width:0;display:grid;grid-template-rows:1fr auto;gap:var(--gap)}
+.retail .recent .paneltitle,.retail .drawer .paneltitle {margin-bottom:8px}
+.tx {grid-template-columns:40px 1fr 45px minmax(60px,auto);gap:9px;min-height:38px;font-size:13px}
+.tx .muted {font-size:12px}
+.tx b {font-weight:550}
+.tx b:last-child {font:13px var(--mono)}
+.tender {display:inline-grid;place-items:center;font-size:11px;font-weight:700;line-height:21px;color:#141414;border-radius:20px}
+.sList {max-height:60dvh;overflow:auto}
+.sList .tx {padding-right:7px}
+.retail .drawer .paneltitle svg {color:var(--lime)}
+.retail .drawer>.row:not(.paneltitle) {padding:4px 0;font-size:13px}
+.retail .drawer .amount {padding-top:8px!important;margin:4px 0}
+.retail .drawer :is(strong,b) {font:14px var(--mono)}
+.retail .drawer .amount strong {font-weight:700;font-size:17px}
+.retail .drawer .textlink {margin-top:7px}
+.retail .sCounter+.panel {margin-top:var(--gap)}
+.retail .stockBar {background:#424242;height:8px}
+.retail .product .btn {min-height:34px;padding:6px 13px}
+.retail .badge {background:#343e28;color:var(--lime)}
+.retail .badge.amber {background:#473622;color:var(--orange)}
+body[data-key=shift] :is(.danger,.formError) {color:#ffae67}
+
+/* Sale, restock, and shift close */
+body[data-key=shift] dialog {background:#202020;border:1px solid #464646;border-radius:23px;box-shadow:0 22px 72px #0008}
+body[data-key=shift] dialog::backdrop {background:#0009;backdrop-filter:blur(4px)}
+body[data-key=shift] dialog h2 {font-size:25px}
+body[data-key=shift] .field :is(input,select,textarea) {background:#141414;border-radius:10px;border-color:#535353}
+.salePreview {display:flex;align-items:center;background:#303030;gap:14px;padding:11px 14px;border-radius:13px}
+.salePreview .sticker {--size:65px}
+.salePreview b {display:block;font-size:17px}
+.salePreview small {color:var(--muted);display:block;margin-top:4px;font-size:13px}
+body[data-key=shift] #toast {background:var(--lime);color:#101010;white-space:pre-line;font-size:14px;line-height:1.55;border-radius:12px}
+body[data-key=shift] #toast[data-effect=receipt] {font:14px/1.5 var(--mono);color:#151515;background:#fffef8;border:1px solid #c9cfc3;border-radius:2px;padding:14px 22px}
+body[data-key=shift] #toast[data-effect=receipt]:before {content:'SALE RECORDED';display:block;font-size:11px;color:#373737;letter-spacing:1.4px;border-bottom:1px dashed #9b9b9b;padding-bottom:5px;margin-bottom:6px}
+.hReceipt {position:relative;padding:32px}
+.hStamp {display:block;font:12px var(--mono);color:var(--muted);margin-bottom:10px}
+.hReceipt p {font-size:14px;color:var(--muted);margin:8px 0 18px;overflow-wrap:anywhere}
+.hBill {font-size:14px;border-block:1px dashed #676767;line-height:2.2;padding:15px 0;margin-bottom:16px}
+.hBill b {font:14px var(--mono)}
+.hBill .row:last-child {color:var(--lime);font-weight:650}
+.sSeal {display:inline-flex;align-items:center;gap:5px;text-transform:uppercase;color:var(--lime);border:2px solid;border-radius:4px;padding:4px 8px;margin-bottom:18px;font:700 12px var(--mono);letter-spacing:1px;transform:rotate(-4deg)}
+.flagged .sSeal,.flagged .row:last-child {color:var(--orange)}
+.hReceipt .btn {width:100%}
+@keyframes printReceipt {from{clip-path:inset(94% 0 0);translate:0 14px}to{clip-path:inset(0);translate:0 0}}
+@keyframes seal {from{transform:scale(1.6) rotate(-8deg);opacity:0}72%{transform:scale(.94) rotate(-3deg)}to{transform:scale(1) rotate(-4deg);opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  body[data-motion=on] #toast.visible[data-effect=receipt] {animation:printReceipt .3s ease-out}
+  body[data-motion=on] .sSeal {animation:seal .31s .12s backwards}
+}
+
+@media(max-width:1140px){
+ .retail {--pad:18px}
+ .sFact span,.sTime {font-size:11px}
+ .sFact b,.sSplit b {font-size:15px}
+ .sSplit {font-size:13px}
+ .quickPick {padding:12px}
+ .tileCopy {flex-direction:column;align-items:start;gap:2px}
+ .shelf {gap:9px}
+ .retail .tabs button {padding-inline:15px}
+}
+@media(max-width:1000px){
+ .retail .analytics {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+ .analytics .sPayments {grid-column:1/-1;flex-direction:row;align-items:center;gap:21px;padding-block:14px}
+ .sPayments h2 {margin:0}
+ .sPayments .sTrack {flex:1;margin:0;height:36px;mask-size:5% 33.333%}
+ .sCounter {grid-template-columns:minmax(0,1fr)}
+ .tileCopy {flex-direction:row;align-items:baseline}
+ .sTape {grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .retail .drawer>.row:not(.paneltitle) {padding:8px 0}
+ .retail .tabs {gap:6px}
+ .retail .navbar {gap:20px}
+ .retail .tabs button {padding-inline:13px}
+ .retail .brand {font-size:21px}
+ .operator b {max-width:110px}
+}
+@media(max-width:850px){
+ .retail {--gutter:16px;--pad:16px;--gap:12px;border-radius:24px}
+ .retail .brand svg {width:35px;height:35px;padding:7px}
+ .retail .navbar {gap:15px;min-height:73px}
+ .retail .operator {display:none}
+ .retail .tabs button {gap:5px}
+ .sTape .tx {grid-template-columns:36px 1fr 39px auto;gap:6px;font-size:12px}
+ .sTape .tx b:last-child {font-size:12px}
+ .analytics .sPayments {gap:14px}
+ .sPayments .sTrack {mask-size:10% 33.333%}
+ .sSince {display:none}
+ .shelf .tileCopy {flex-direction:column;gap:2px}
+ .sShift b {font-size:30px}
+}
+@media(max-width:700px){
+ .retail .navbar {padding-top:15px;flex-wrap:wrap;gap:15px}
+ .retail .tabs {width:100%;order:3}
+ .retail .tabs button {min-height:39px;flex:1;padding:0 5px;font-size:12px}
+ .retail .operator {display:grid;font-size:12px}
+ .retail .operator span {font-size:11px}
+ .retail .avatar {width:32px;height:32px;font-size:11px}
+ .sShift {flex-direction:column;gap:3px;align-items:start}
+ .sShift b {font-size:23px}
+ .sStatus {font-size:11px}
+ .sHeader {gap:6px;padding:18px 0}
+ .sActions {gap:6px}
+ .retail .sActions .btn {padding:9px 12px;font-size:12px}
+ .retail .analytics {grid-template-columns:minmax(0,1fr)}
+ .analytics .sSales {padding-bottom:16px}
+ .sNumbers {max-width:370px}
+ .salesTrend {bottom:auto;left:auto;right:0;top:28px;width:46%;height:51px}
+ .sPlot .pipe {height:78px}
+ .sPlot .bars {margin-top:15px}
+ .analytics .sPayments {display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+ .sPayments .sTrack {grid-column:2;grid-row:1;height:21px;mask-size:6.25% 50%}
+ .sTape {grid-template-columns:minmax(0,1fr)}
+ .sTape .tx {grid-template-columns:40px 1fr 45px auto;gap:10px;font-size:13px}
+ .retail .drawer>.row:not(.paneltitle) {padding:6px 0}
+ .retail .stockBar {display:none}
+ .shelf .quickPick {padding:10px;min-height:141px}
+ .shelf .tileCopy strong {font-size:14px}
+ .shelfArt .sticker {--size:70px}
+ .revenue {font-size:40px;margin:6px 0 14px;width:53%}
+ .product .sticker {--size:39px}
+ .retail .product {gap:8px}
+ .retail .product .btn {padding:7px 10px;font-size:12px}
+}
+@media(max-width:540px){
+ body[data-key=shift] .wrap {width:96%}
+ .retail {--gutter:12px;--pad:14px;--gap:10px}
+ .retail .panel,.analytics>div,.sTape>div {border-radius:17px}
+ .retail .brand {font-size:20px;gap:8px}
+ .retail .tabs {gap:5px}
+ .retail .tabs button svg {width:14px}
+ .shelf {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shelf .quickPick {padding:10px 12px 12px}
+ .shelfArt .sticker {--size:78px}
+ .sNumbers {gap:6px}
+ .revenue {font-size:clamp(29px,8.7vw,40px);width:59%}
+ .salesTrend {width:40%;height:39px}
+ .analytics .sPayments {gap:10px 14px}
+ .sSplit {font-size:12px;gap:6px}
+ .sSplit b {font-size:14px}
+ .mixShare {display:none}
+ .sPayments .sTrack {mask-size:10% 50%}
+ .barClock {font-size:10px}
+ .interval:first-child .sTip {left:0}
+ .interval:last-child .sTip {right:0}
+ .sList .tx,.sTape .tx {font-size:12px;gap:5px;grid-template-columns:37px 1fr 39px auto}
+ .hReceipt {padding:23px}
+}
+@media(max-width:390px){
+ .retail {--gutter:10px;--pad:12px}
+ .retail .sActions .btn {padding:8px 10px}
+ .sActions svg,.product .btn svg,.retail .operator,.retail .tabs button svg {display:none}
+ .sShift b {font-size:19px}
+ .retail :is(h1,h2) {font-size:16px}
+ .sPayments .sSplit {gap:4px}
+ .sSplit b {font-size:12px}
+ .barClock {font-size:9px}
+ .product .sticker {--size:32px}
+ .product .muted {font-size:10px}
+ .sTape .tx b:last-child {font-size:11px}
+ .shelf .quickPick {padding-inline:9px}
+ .shelfArt .sticker {--size:70px}
+}
